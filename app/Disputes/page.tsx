@@ -23,7 +23,7 @@ import {
   ShoppingBag,
   ExternalLink,
 } from "lucide-react";
-import { BACKEND_URL } from "@/constants";
+import { BACKEND_URL, mediaUrl } from "@/constants";
 
 const API_BASE_URL = BACKEND_URL || "http://localhost:1337";
 
@@ -706,7 +706,14 @@ export default function DisputesPage() {
                   </div>
                   <div>
                     <span className="text-gray-400 block">Product</span>
-                    <span className="font-semibold text-gray-800">
+                    <span className="flex items-center gap-2 font-semibold text-gray-800">
+                      {selectedDispute.product.image && (
+                        <img
+                          src={mediaUrl(selectedDispute.product.image)}
+                          alt={selectedDispute.product.title}
+                          className="w-9 h-9 rounded-lg object-cover border border-gray-100 flex-shrink-0"
+                        />
+                      )}
                       {selectedDispute.product.title}
                     </span>
                   </div>

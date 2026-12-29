@@ -14,7 +14,7 @@ import {
   ChevronDown,
   Truck,
 } from "lucide-react";
-import { BACKEND_URL } from "@/constants";
+import { BACKEND_URL, mediaUrl } from "@/constants";
 import { useSearchParams } from "next/navigation";
 
 // ── Types (matching actual API response) ───────────────────────────────────
@@ -334,7 +334,7 @@ function OrdersTable({
                     <div className="flex items-center gap-3">
                       {order.itemImage && (
                         <img
-                          src={order.itemImage}
+                          src={mediaUrl(order.itemImage)}
                           alt={order.item}
                           className="w-9 h-9 rounded-lg object-cover border border-gray-100 flex-shrink-0"
                         />
@@ -521,7 +521,7 @@ function OrderDetailsView({
           <SectionHeading icon={<Package size={15} />} title="Product" />
           {order.itemImage && (
             <img
-              src={order.itemImage}
+              src={mediaUrl(order.itemImage)}
               alt={order.item}
               className="w-full h-40 object-cover rounded-lg border border-gray-100"
             />

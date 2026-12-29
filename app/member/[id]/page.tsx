@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { mediaUrl } from "@/constants";
 
 // Same prefix used by UserManagement when it hands off a full user record.
 // We read it directly and skip any user/product data-fetching entirely.
@@ -45,7 +46,7 @@ const getFirstImageUrl = (images: any[] = []) => {
 
 // ── Read-only product card ────────────────────────────────────────────────
 function ListingCard({ product }: { product: any }) {
-  const imageUrl = product.imageUrl || null;
+  const imageUrl = mediaUrl(product.imageUrl) || null;
 
   return (
     <div className="group relative rounded-2xl overflow-hidden border border-gray-100 bg-white shadow-sm hover:shadow-md transition-shadow">
